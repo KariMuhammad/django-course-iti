@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views import View
 from .models import Course
 from .forms import CourseForm
 
@@ -6,26 +7,31 @@ def course_list(request):
     courses = Course.objects.all()
     return render(request, 'course/list.html', {'courses': courses})
 
-def course_add(request):
-    if request.method == 'POST':
+class CourseCreateView(View):
+    def get(self, request):
+        form = CourseForm()
+        return render(request, 'course/add.html', {'form': form})
+
+    def post(self, request):
         form = CourseForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect('course_list')
-    else:
-        form = CourseForm()
-    return render(request, 'course/add.html', {'form': form})
+        return render(request, 'course/add.html', {'form': form})
 
-def course_update(request, id):
-    course = get_object_or_404(Course, id=id)
-    if request.method == 'POST':
+class CourseUpdateView(View):
+    def get(self, request, id):
+        course = get_object_or_404(Course, id=id)
+        form = CourseForm(instance=course)
+        return render(request, 'course/update.html', {'form': form})
+
+    def post(self, request, id):
+        course = get_object_or_404(Course, id=id)
         form = CourseForm(request.POST, instance=course)
         if form.is_valid():
             form.save()
             return redirect('course_list')
-    else:
-        form = CourseForm(instance=course)
-    return render(request, 'course/update.html', {'form': form})
+        return render(request, 'course/update.html', {'form': form})
 
 def course_delete(request, id):
     course = get_object_or_404(Course, id=id)

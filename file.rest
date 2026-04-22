@@ -1,0 +1,167 @@
+# API endpoints
+
+## Setup Base URL
+@baseUrl = http://localhost:8000/api
+
+
+### 1. Get all courses
+GET {{baseUrl}}/courses/
+Accept: application/json
+
+### 2. Create a new course
+POST {{baseUrl}}/courses/
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+    "name": "Python for Beginners",
+    "description": "Learn the basics of Python."
+}
+
+### 3. Get a completely specific course
+# Change the ID at the end of the URL to an existing record
+GET {{baseUrl}}/courses/1/
+Accept: application/json
+
+### 4. Update an existing course
+PUT {{baseUrl}}/courses/1/
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+    "name": "Python Advanced",
+    "description": "Advanced Python topics."
+}
+
+### 5. Delete a course
+DELETE {{baseUrl}}/courses/1/
+Authorization: Bearer {{authToken}}
+
+
+### -------### TRACKS API
+
+### 6. Get all tracks
+GET {{baseUrl}}/tracks/
+Accept: application/json
+
+###
+
+### 7. Create a new track
+POST {{baseUrl}}/tracks/
+Content-Type: application/json
+
+{
+    "name": "Backend Web Development",
+    "description": "Django, Flask, Node.js"
+}
+
+###
+
+### 8. Get a specific track
+GET {{baseUrl}}/tracks/1/
+Accept: application/json
+
+###
+
+### 9. Update a track
+PUT {{baseUrl}}/tracks/1/
+Content-Type: application/json
+
+{
+    "name": "Full Stack Web Development",
+    "description": "Django, React, Postgre"
+}
+
+###
+
+### 10. Delete a track
+DELETE {{baseUrl}}/tracks/1/
+
+
+### ----------------------------------------------------
+### TRAINEES API
+### ----------------------------------------------------
+
+### 11. Get all trainees
+GET {{baseUrl}}/trainees/
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
+###
+
+### 12. Create a new trainee
+POST {{baseUrl}}/trainees/
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "track": 1,
+    "courses": [1]
+}
+
+###
+
+### 13. Get a specific trainee
+GET {{baseUrl}}/trainees/1/
+Accept: application/json
+
+###
+
+### 14. Update a trainee
+PUT {{baseUrl}}/trainees/1/
+Content-Type: application/json
+
+{
+    "name": "Jane Doe",
+    "track": 1,
+    "courses": [1]
+}
+
+###
+
+### 15. Delete a trainee
+DELETE {{baseUrl}}/trainees/1/
+
+###
+
+### ----------------------------------------------------
+### AUTHENTICATION API
+### ----------------------------------------------------
+
+### 15.5 Register a new user
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+    "username": "karim",
+    "password": "karim123",
+    "email": "karim1@example.com"
+}
+
+### 
+
+### 16. Obtain JWT Token
+# @name loginRequest
+POST {{baseUrl}}/token/
+Content-Type: application/json
+
+{
+    "username": "karim",
+    "password": "karim123"
+}
+
+### 
+# Store the access token in a variable
+@authToken = {{loginRequest.response.body.access}}
+
+### 17. Refresh JWT Token
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "your_refresh_token_here"
+}
+
+###
+# To use the token in other requests, add the following header:
+# Authorization: Bearer <your_access_token>
